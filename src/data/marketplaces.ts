@@ -16,6 +16,9 @@ export type Marketplace = {
   chartTitle: string;
   chartBasis: string;
   chart: ChartPoint[];
+  historyTitle: string;
+  historyBasis: string;
+  history: { year: number; value: number; display: string }[];
   sectorTitle: string;
   sectorBasis: string;
   sectors: Sector[];
@@ -30,16 +33,17 @@ export const MARKETPLACES: Marketplace[] = [
     figures: [
       { label: "Pangsa GMV Indonesia 2025", value: "54%", source: "Momentum Works 2026" },
       { label: "GMV Indonesia 2025 (turunan)", value: "±US$31,2 M", source: "54% × US$57,7 M · Momentum Works" },
-      { label: "GMV grup FY2025", value: "US$127,4 M", source: "Sea Limited 2026" },
+      { label: "Pangsa GMV Indonesia 2024", value: "46%", source: "Momentum Works" },
       { label: "Kunjungan web Okt 2026", value: "165,1 jt", source: "Semrush, web saja" },
     ],
-    chartTitle: "Pangsa GMV platform Indonesia 2025", chartBasis: "Momentum Works 2026 · total platform US$57,7 M",
+    chartTitle: "Kunjungan web shopee.co.id", chartBasis: "Semrush 2026 · web saja, juta kunjungan/bulan",
     chart: [
-      { label: "Shopee", value: 54, display: "54%" },
-      { label: "TikTok Shop + Tokopedia", value: 38, display: "38%" },
-      { label: "Lazada", value: 6, display: "6%" },
-      { label: "Lainnya (turunan)", value: 2, display: "±2%" },
+      { label: "Agu 2026", value: 174.6, display: "174,6 jt" },
+      { label: "Sep 2026", value: 147.8, display: "147,8 jt" },
+      { label: "Okt 2026", value: 165.1, display: "165,1 jt" },
     ],
+    historyTitle: "GMV Shopee Indonesia sejak berdiri", historyBasis: "Turunan pangsa × total platform · Momentum Works; tahun lain tidak dipublikasikan",
+    history: [{ year: 2024, value: 26.0, display: "±US$26,0 M" }, { year: 2025, value: 31.2, display: "±US$31,2 M" }],
     sectorTitle: "Sektor terlaris", sectorBasis: "Popularitas kategori, bukan pangsa GMV · Jubelio/Katadata 2025",
     sectors: [
       { name: "Fashion & Aksesori", value: 49, display: "49%" },
@@ -53,17 +57,18 @@ export const MARKETPLACES: Marketplace[] = [
     founded: 2009, owner: "TikTok/ByteDance 75,01% · GoTo 24,99%", hq: "Jakarta", kind: "Marketplace umum",
     summary: "Pionir marketplace Indonesia sejak 2009. Sejak Januari 2024 dikendalikan TikTok; storefront Tokopedia tetap berjalan berdampingan dengan Shop Tokopedia di aplikasi TikTok.",
     figures: [
-      { label: "Pangsa GMV gabungan 2025", value: "38%", source: "Momentum Works 2026, bersama TikTok Shop" },
-      { label: "Pangsa Tokopedia saja 2024", value: "23%", source: "Momentum Works" },
-      { label: "GMV gabungan 2025 (turunan)", value: "±US$21,9 M", source: "38% × US$57,7 M" },
+      { label: "GMV Tokopedia saja 2025", value: "±US$9 M", source: "Momentum Works 2026 via laporan sekunder" },
+      { label: "GMV Tokopedia saja 2024 (turunan)", value: "±US$13,0 M", source: "23% × US$56,5 M · Momentum Works" },
+      { label: "Pangsa GMV Indonesia 2024", value: "23%", source: "Momentum Works, tahun terakhir terpisah" },
       { label: "Kunjungan web Okt 2026", value: "56,0 jt", source: "Semrush, web saja" },
     ],
-    chartTitle: "Pangsa GMV Indonesia", chartBasis: "Momentum Works · 2024 terpisah, 2025 gabungan dengan TikTok Shop",
+    chartTitle: "GMV Tokopedia saja", chartBasis: "Momentum Works · US$ miliar, 2024 turunan dari pangsa",
     chart: [
-      { label: "Tokopedia 2024", value: 23, display: "23%" },
-      { label: "TikTok Shop 2024", value: 11, display: "11%" },
-      { label: "Gabungan 2025", value: 38, display: "38%" },
+      { label: "2024 (turunan)", value: 13.0, display: "±US$13,0 M" },
+      { label: "2025", value: 9.0, display: "±US$9 M" },
     ],
+    historyTitle: "GMV Tokopedia saja sejak berdiri", historyBasis: "Momentum Works · 2024 turunan dari pangsa 23%",
+    history: [{ year: 2024, value: 13.0, display: "±US$13,0 M" }, { year: 2025, value: 9.0, display: "±US$9 M" }],
     sectorTitle: "Sektor terlaris", sectorBasis: "Peringkat kategori Tokopedia 1–25 Jan 2025 · urutan, bukan pangsa",
     sectors: [
       { name: "Makanan & Minuman" }, { name: "Peralatan & Rumah" }, { name: "Kesehatan" },
@@ -77,16 +82,17 @@ export const MARKETPLACES: Marketplace[] = [
     summary: "Indonesia adalah pasar pertama TikTok Shop (2021). Sempat ditutup Oktober 2023, kembali lewat akuisisi Tokopedia; kini pasar terbesar kedua TikTok Shop di dunia setelah AS.",
     figures: [
       { label: "GMV Indonesia 2025", value: "US$13,1 M", source: "Momentum Works 2026" },
-      { label: "Pangsa gabungan 2025", value: "38%", source: "Momentum Works, bersama Tokopedia" },
-      { label: "GMV Asia Tenggara 2025", value: "US$45,6 M", source: "Momentum Works 2026" },
+      { label: "GMV Indonesia 2024", value: "US$6,2 M", source: "Momentum Works" },
+      { label: "Pertumbuhan GMV ID 2025 (turunan)", value: "±+111%", source: "US$6,2 M → US$13,1 M" },
       { label: "Jangkauan iklan TikTok ID", value: "180 jt", source: "DataReportal, akhir 2025, usia 18+" },
     ],
-    chartTitle: "GMV TikTok Shop 2025", chartBasis: "Momentum Works 2026 · US$ miliar",
+    chartTitle: "GMV TikTok Shop Indonesia", chartBasis: "Momentum Works · US$ miliar",
     chart: [
-      { label: "Indonesia", value: 13.1, display: "US$13,1 M" },
-      { label: "Asia Tenggara", value: 45.6, display: "US$45,6 M" },
-      { label: "SEA + Tokopedia", value: 54.6, display: "±US$54,6 M" },
+      { label: "2024", value: 6.2, display: "US$6,2 M" },
+      { label: "2025", value: 13.1, display: "US$13,1 M" },
     ],
+    historyTitle: "GMV TikTok Shop Indonesia sejak berdiri", historyBasis: "Momentum Works · US$ miliar",
+    history: [{ year: 2024, value: 6.2, display: "US$6,2 M" }, { year: 2025, value: 13.1, display: "US$13,1 M" }],
     sectorTitle: "Sektor terlaris", sectorBasis: "Kategori teratas Indonesia 2025 · Statista/Involve Asia, urutan bukan pangsa",
     sectors: [
       { name: "Kecantikan & Perawatan" }, { name: "Fashion" }, { name: "Makanan & FMCG" },
@@ -101,14 +107,16 @@ export const MARKETPLACES: Marketplace[] = [
     figures: [
       { label: "Pangsa GMV Indonesia 2025", value: "±6%", source: "Momentum Works 2026" },
       { label: "GMV Indonesia 2025 (turunan)", value: "±US$3,5 M", source: "6% × US$57,7 M" },
-      { label: "GMV grup 2025", value: "±US$18 M", source: "Momentum Works 2026" },
-      { label: "Toko brand LazMall", value: "170 rb", source: "Lazada, Nov 2025" },
+      { label: "Pangsa GMV Indonesia 2024", value: "±7%", source: "Momentum Works" },
+      { label: "Kunjungan web Okt 2026", value: "26,3 jt", source: "Semrush, web saja" },
     ],
     chartTitle: "Pangsa GMV Indonesia", chartBasis: "Momentum Works",
     chart: [
       { label: "2024", value: 7, display: "±7%" },
       { label: "2025", value: 6, display: "±6%" },
     ],
+    historyTitle: "GMV Lazada Indonesia sejak berdiri", historyBasis: "Turunan pangsa × total platform · Momentum Works",
+    history: [{ year: 2024, value: 4.0, display: "±US$4,0 M" }, { year: 2025, value: 3.5, display: "±US$3,5 M" }],
     sectorTitle: "Sektor terlaris", sectorBasis: "Pertumbuhan penjualan 12.12 Des 2025 vs hari normal · Lazada Indonesia",
     sectors: [
       { name: "Kecantikan & Kebutuhan Rumah", value: 710, display: "+710%" },
@@ -133,6 +141,8 @@ export const MARKETPLACES: Marketplace[] = [
       { label: "FY2025", value: 22.36, display: "Rp22,36 T" },
       { label: "9M2026", value: 22.24, display: "Rp22,24 T" },
     ],
+    historyTitle: "Pendapatan bersih sejak berdiri", historyBasis: "Keterbukaan PT Global Digital Niaga Tbk · Rp triliun",
+    history: [{ year: 2024, value: 16.72, display: "Rp16,72 T" }, { year: 2025, value: 22.36, display: "Rp22,36 T" }, { year: 2026, value: 22.24, display: "Rp22,24 T (9M)" }],
     sectorTitle: "Sektor terlaris", sectorBasis: "Kontribusi pendapatan 2025–2026 · rilis Blibli, urutan bukan pangsa",
     sectors: [
       { name: "Elektronik & Smartphone" }, { name: "Sport & Fashion" }, { name: "Travel (tiket.com)" },
@@ -157,6 +167,8 @@ export const MARKETPLACES: Marketplace[] = [
       { label: "Retail", value: 0.30, display: "Rp0,30 T" },
       { label: "Investasi", value: 0.07, display: "Rp0,07 T" },
     ],
+    historyTitle: "Pendapatan bersih sejak berdiri", historyBasis: "Laporan BUKA · Rp triliun",
+    history: [{ year: 2024, value: 4.46, display: "Rp4,46 T" }, { year: 2025, value: 6.51, display: "Rp6,51 T" }, { year: 2026, value: 3.99, display: "Rp3,99 T (H1)" }],
     sectorTitle: "Sektor terlaris", sectorBasis: "Pangsa pendapatan FY2025 (turunan dari laporan segmen)",
     sectors: [
       { name: "Gaming", value: 82, display: "±82%" },
@@ -169,22 +181,23 @@ export const MARKETPLACES: Marketplace[] = [
   {
     slug: "zalora", name: "Zalora", domain: "zalora.co.id", color: "#e8e8e8",
     founded: 2012, owner: "Global Fashion Group", hq: "Singapura", kind: "Fashion e-commerce",
-    summary: "Spesialis fashion Asia Tenggara sejak 2012. Grup GFG mencatat EBITDA positif setahun penuh pertama pada FY2025; Indonesia menyumbang €35,1 juta pendapatan, kelima terbesar di grup.",
+    summary: "Spesialis fashion sejak 2012, beroperasi di Indonesia lewat PT Fashion Eservices Indonesia. Pendapatan Indonesia €35,1 juta pada FY2025, kontributor negara kelima terbesar bagi Global Fashion Group.",
     figures: [
       { label: "Pendapatan Indonesia FY2025", value: "€35,1 jt", source: "Global Fashion Group" },
-      { label: "NMV Asia Tenggara FY2025", value: "€222,4 jt", source: "Global Fashion Group" },
-      { label: "NMV grup FY2025", value: "€1.041,6 jt", source: "Global Fashion Group" },
-      { label: "Pelanggan aktif grup", value: "7,3 jt", source: "FY2025, GFG" },
+      { label: "Kontributor negara terbesar", value: "Ke-5", source: "FY2025, GFG via Edison" },
+      { label: "NMV Indonesia", value: "—", source: "Tidak dipublikasikan GFG" },
+      { label: "Pelanggan aktif Indonesia", value: "—", source: "Tidak dipublikasikan GFG" },
     ],
-    chartTitle: "NMV Global Fashion Group", chartBasis: "Laporan GFG · € juta",
+    chartTitle: "Pendapatan Zalora Indonesia", chartBasis: "Global Fashion Group · € juta",
     chart: [
-      { label: "Asia Tenggara FY2025", value: 222.4, display: "€222,4 jt" },
-      { label: "Grup FY2025", value: 1041.6, display: "€1.041,6 jt" },
+      { label: "FY2025", value: 35.1, display: "€35,1 jt" },
     ],
-    sectorTitle: "Sektor terlaris", sectorBasis: "Pangsa NMV Asia Tenggara FY2025 · GFG via Edison; sisa kategori tidak dirinci",
+    historyTitle: "GMV Zalora Indonesia sejak berdiri", historyBasis: "Estimasi ECDB · US$ juta; pendapatan resmi ID FY2025 €35,1 jt",
+    history: [{ year: 2024, value: 128, display: "±US$128 jt" }, { year: 2025, value: 124, display: "±US$124 jt" }],
+    sectorTitle: "Kategori utama", sectorBasis: "Pangsa kategori Indonesia tidak dipublikasikan · urutan bukan pangsa",
     sectors: [
-      { name: "Sport", value: 30, display: "30%" },
-      { name: "Aksesori", value: 20, display: "20%" },
+      { name: "Sport" }, { name: "Fashion & Apparel" }, { name: "Aksesori" },
+      { name: "Sepatu" }, { name: "Beauty" },
     ],
     sources: [{ label: "Global Fashion Group", url: "https://global-fashion-group.com" }],
   },
@@ -195,7 +208,7 @@ export const MARKETPLACES: Marketplace[] = [
     figures: [
       { label: "Toko di Indonesia", value: "200+", source: "Sociolla, Nov 2026" },
       { label: "Pengguna aplikasi SOCO", value: "7 jt", source: "Sociolla, Jan 2025" },
-      { label: "Pendapatan 2025", value: "US$52,7 jt", source: "Entitas Singapura, Tech in Asia" },
+      { label: "SKU brand lokal aktif", value: "6.000+", source: "Sociolla, Jun 2026" },
       { label: "Brand lokal", value: "180+", source: "Sociolla, Jun 2026" },
     ],
     chartTitle: "Jumlah toko Indonesia", chartBasis: "Rilis Sociolla",
@@ -205,6 +218,8 @@ export const MARKETPLACES: Marketplace[] = [
       { label: "Jul 2026", value: 180, display: "180+" },
       { label: "Nov 2026", value: 200, display: "200+" },
     ],
+    historyTitle: "Jumlah toko Indonesia sejak berdiri", historyBasis: "Rilis Sociolla",
+    history: [{ year: 2025, value: 100, display: "100 (awal 2025)" }, { year: 2026, value: 150, display: "150 (Jan 2026)" }, { year: 2026.5, value: 180, display: "180+ (Jul 2026)" }, { year: 2026.85, value: 200, display: "200+ (Nov 2026)" }],
     sectorTitle: "Sektor terlaris", sectorBasis: "Pertumbuhan pembelian 2026 · data internal Sociolla Awards",
     sectors: [
       { name: "Fragrance", value: 144, display: "+144%" },
@@ -231,6 +246,8 @@ export const MARKETPLACES: Marketplace[] = [
       { label: "B2B Korporat", value: 30, display: "30%" },
       { label: "B2C Konsumen", value: 20, display: "20%" },
     ],
+    historyTitle: "Pelanggan bisnis sejak berdiri", historyBasis: "Klien perusahaan 2018 · pelanggan B2B+B2G 2019, basis berbeda",
+    history: [{ year: 2018, value: 20, display: ">20 rb" }, { year: 2019, value: 40, display: "40 rb" }],
     sectorTitle: "Sektor terlaris", sectorBasis: "Bisnis inti terverifikasi · MIX 2019, urutan bukan pangsa",
     sectors: [
       { name: "Komputer, IT & Elektronik (3C)" }, { name: "PC, Laptop & Gadget" },
@@ -255,6 +272,8 @@ export const MARKETPLACES: Marketplace[] = [
       { label: "SKU", value: 500, display: ">500 rb" },
       { label: "Transaksi", value: 1700, display: "1,7 jt+" },
     ],
+    historyTitle: "Pengguna bisnis sejak berdiri", historyBasis: "Pelanggan 2017 (Wikipedia) · pengguna bisnis Mar 2022 (deck Ralali), basis berbeda",
+    history: [{ year: 2017, value: 135, display: "135 rb" }, { year: 2022, value: 1500, display: ">1,5 jt" }],
     sectorTitle: "Sektor terlaris", sectorBasis: "Komposisi pengguna bisnis 2019, bukan pangsa penjualan",
     sectors: [
       { name: "Retail & FMCG (BIG Mart)", value: 75, display: "75%" },

@@ -1,5 +1,10 @@
 "use client";
 
+import {
+  Armchair, Baby, Car, CookingPot, Cpu, Dumbbell, Gamepad2, Gem, HeartPulse,
+  Home, Laptop, Plane, Shirt, ShoppingBasket, Smartphone, Sofa, Sparkles,
+  SprayCan, Store, UtensilsCrossed, Wrench, type LucideIcon,
+} from "lucide-react";
 import { useState } from "react";
 import type { ChartPoint, Sector } from "@/data/marketplaces";
 
@@ -29,6 +34,33 @@ export function BarChart({ points, color }: { points: ChartPoint[]; color: strin
   );
 }
 
+/** Relevant lucide icon per sector name (keyword match, ID + EN). */
+function sectorIcon(name: string): LucideIcon {
+  const n = name.toLowerCase();
+  if (/kecantikan|perawatan|beauty|fragrance|makeup|skincare|hair|body care/.test(n)) return Sparkles;
+  if (/fashion|apparel|sport/.test(n)) return n.includes("sport") ? Dumbbell : Shirt;
+  if (/sepatu|shoes/.test(n)) return Shirt;
+  if (/aksesori/.test(n)) return Gem;
+  if (/makanan|minuman|kuliner|horeca|resto|fmcg|grocery/.test(n)) return n.includes("retail") ? ShoppingBasket : UtensilsCrossed;
+  if (/retail/.test(n)) return Store;
+  if (/dapur/.test(n)) return CookingPot;
+  if (/rumah|living|furnitur/.test(n)) return n.includes("furnitur") ? Armchair : Sofa;
+  if (/kebutuhan rumah|household|hobi/.test(n)) return Home;
+  if (/elektronik|smartphone|gadget/.test(n)) return Smartphone;
+  if (/komputer|it &|3c|pc,|laptop/.test(n)) return Laptop;
+  if (/kantor|printer/.test(n)) return Cpu;
+  if (/mro|servis|solusi/.test(n)) return Wrench;
+  if (/kesehatan/.test(n)) return HeartPulse;
+  if (/otomotif|auto/.test(n)) return Car;
+  if (/gaming/.test(n)) return Gamepad2;
+  if (/mitra|warung/.test(n)) return Store;
+  if (/investasi/.test(n)) return Gem;
+  if (/travel/.test(n)) return Plane;
+  if (/bayi|baby/.test(n)) return Baby;
+  if (/kebersihan|cleaning/.test(n)) return SprayCan;
+  return ShoppingBasket;
+}
+
 /** Best-selling sector ranking. Values only where a source publishes them. */
 export function SectorBars({ sectors, color }: { sectors: Sector[]; color: string }) {
   const max = Math.max(...sectors.map((s) => s.value ?? 0), 1);
@@ -37,6 +69,9 @@ export function SectorBars({ sectors, color }: { sectors: Sector[]; color: strin
       {sectors.map((sector, i) => (
         <li key={sector.name} className="flex items-center gap-3">
           <span className="w-6 shrink-0 text-right font-display text-sm font-bold tabular-nums" style={{ color: i === 0 ? color : "var(--text-muted)" }}>{i + 1}</span>
+          <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-[var(--border)] bg-[var(--surface-2)]" style={{ color: i === 0 ? color : "var(--text-secondary)" }}>
+            {(() => { const Icon = sectorIcon(sector.name); return <Icon className="size-4" />; })()}
+          </span>
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline justify-between gap-3">
               <span className={`truncate text-sm ${i === 0 ? "font-bold text-white" : "text-[var(--text-secondary)]"}`}>{sector.name}</span>
@@ -52,5 +87,58 @@ export function SectorBars({ sectors, color }: { sectors: Sector[]; color: strin
         </li>
       ))}
     </ol>
+  );
+}
+
+/** History chart: founding year → 2026. Only sourced points are plotted;
+    the dashed connector spans years with no published data (a gap, not data). */
+export function HistoryChart({ founded, points, color }: {
+  founded: number;
+  points: { year: number; value: number; display: string }[];
+  color: string;
+}) {
+  const [active, setActive] = useState(points.length - 1);
+  const end = 2026;
+  const max = Math.max(...points.map((p) => p.value));
+  const x = (year: number) => ((year - founded) / (end - founded)) * 100;
+  const y = (value: number) => 88 - (value / max) * 72;
+  const point = points[active];
+  const ticks = [founded, Math.round((founded + end) / 2), end];
+  return (
+    <div>
+      <div className="mb-2 flex items-baseline gap-3">
+        <span className="font-display text-2xl font-bold tabular-nums text-white">{point.display}</span>
+        <span className="text-sm tabular-nums text-[var(--text-secondary)]">{Math.floor(point.year)}</span>
+      </div>
+      <div className="relative h-48" role="img" aria-label={`Sejarah ${founded}–${end}: ${points.map((p) => `${Math.floor(p.year)} ${p.display}`).join(", ")}`}>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+          <line x1="0" y1="88" x2="100" y2="88" stroke="var(--border-strong)" strokeWidth="0.4" />
+          {points.length > 1 ? (
+            <polyline fill="none" stroke={color} strokeWidth="0.8" strokeDasharray="2 1.6" vectorEffect="non-scaling-stroke"
+              points={points.map((p) => `${x(p.year)},${y(p.value)}`).join(" ")} />
+          ) : null}
+        </svg>
+        <span className="absolute -translate-x-1/2 text-center" style={{ left: "0%", bottom: 0 }}>
+          <span className="block size-2 rounded-full border-2" style={{ borderColor: color }} />
+        </span>
+        {points.map((p, i) => (
+          <button key={`${p.year}-${p.display}`} type="button" onClick={() => setActive(i)} onMouseEnter={() => setActive(i)}
+            aria-label={`${Math.floor(p.year)}: ${p.display}`} aria-pressed={i === active}
+            className="group absolute grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center"
+            style={{ left: `${x(p.year)}%`, top: `${y(p.value)}%` }}>
+            <span className="rounded-full transition-all" style={{
+              width: i === active ? 14 : 10, height: i === active ? 14 : 10,
+              background: i === active ? color : `color-mix(in oklab, ${color} 55%, transparent)`,
+              boxShadow: i === active ? `0 0 0 5px color-mix(in oklab, ${color} 25%, transparent)` : undefined,
+            }} />
+            <span className={`absolute -top-4 whitespace-nowrap text-[11px] font-bold tabular-nums transition-opacity ${i === active ? "text-white opacity-100" : "opacity-0 group-hover:opacity-70"}`}>{p.display}</span>
+          </button>
+        ))}
+        <div className="absolute inset-x-0 bottom-0 flex justify-between text-[11px] tabular-nums text-[var(--text-muted)]">
+          {ticks.map((t) => <span key={t}>{t}{t === founded ? " · berdiri" : ""}</span>)}
+        </div>
+      </div>
+      <p className="mt-1 text-[11px] text-[var(--text-muted)]">Titik hanya pada tahun dengan data terpublikasi; garis putus-putus adalah jeda tanpa data.</p>
+    </div>
   );
 }

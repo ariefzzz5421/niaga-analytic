@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppNav } from "@/components/AppNav";
-import { BarChart, SectorBars } from "@/components/MarketplaceCharts";
+import { BarChart, HistoryChart, SectorBars } from "@/components/MarketplaceCharts";
+import { MarketplaceLogo } from "@/components/MarketplaceLogo";
+import { MarketplaceSwitcher } from "@/components/MarketplaceSwitcher";
 import { MARKETPLACES, getMarketplace } from "@/data/marketplaces";
 
 export function generateStaticParams() {
@@ -19,24 +20,23 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function MarketplacePage({ params }: { params: Promise<{ slug: string }> }) {
   const m = getMarketplace((await params).slug);
   if (!m) notFound();
-  const others = MARKETPLACES.filter((x) => x.slug !== m.slug);
 
   return (
     <div className="min-h-screen bg-[var(--plane)] text-[var(--text-primary)]">
       <AppNav />
-      <main className="overflow-x-hidden px-4 pb-28 pt-8 sm:px-6 md:ml-[76px] md:px-10 md:pb-16 md:pt-12">
+      <main className="overflow-x-hidden px-4 pb-16 pt-8 sm:px-6 ml-[60px] md:ml-[76px] md:px-10 md:pb-16 md:pt-12">
         <div className="mx-auto max-w-5xl">
-          <div className="flex items-start gap-4">
-            <span className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-2)]" style={{ boxShadow: `inset 0 -4px 0 ${m.color}` }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`https://www.google.com/s2/favicons?domain=${m.domain}&sz=128`} alt="" width={40} height={40} className="size-10 object-contain" />
-            </span>
+          <div className="flex flex-wrap items-start gap-4">
+            <MarketplaceLogo m={m} size={64} imgSize={40} />
             <div className="min-w-0">
               <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">{m.name}</h1>
               <p className="mt-1 text-sm text-[var(--text-secondary)]">
                 {m.kind} · berdiri <strong style={{ color: m.color }}>{m.founded}</strong> · {m.hq}
               </p>
               <p className="text-sm text-[var(--text-secondary)]">Pemilik: {m.owner}</p>
+            </div>
+            <div className="ml-auto">
+              <MarketplaceSwitcher current={m} />
             </div>
           </div>
 
@@ -65,19 +65,18 @@ export default async function MarketplacePage({ params }: { params: Promise<{ sl
             </section>
           </div>
 
+          <section className="card mt-6 p-5">
+            <h2 className="font-display text-lg font-bold">{m.historyTitle}</h2>
+            <p className="mb-2 mt-0.5 text-xs text-[var(--text-muted)]">{m.founded}–2026 · {m.historyBasis}</p>
+            <HistoryChart founded={m.founded} points={m.history} color={m.color} />
+          </section>
+
           <p className="mt-6 text-xs text-[var(--text-muted)]">
             Sumber: {m.sources.map((s, i) => (
               <span key={s.url}>{i > 0 ? " · " : ""}<a href={s.url} target="_blank" rel="noreferrer noopener" className="font-semibold text-[var(--text-secondary)] underline-offset-2 hover:underline">{s.label}</a></span>
             ))}. Angka turunan ditandai; yang tidak terverifikasi tidak ditampilkan.
           </p>
 
-          <nav className="mt-10 flex flex-wrap gap-2" aria-label="Marketplace lain">
-            {others.map((other) => (
-              <Link key={other.slug} href={`/marketplace/${other.slug}`} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[var(--border)] px-4 text-sm font-semibold text-[var(--text-secondary)] transition-transform hover:border-[var(--border-strong)] hover:text-white active:scale-95">
-                <span className="size-2 rounded-full" style={{ background: other.color }} />{other.name}
-              </Link>
-            ))}
-          </nav>
         </div>
       </main>
     </div>
