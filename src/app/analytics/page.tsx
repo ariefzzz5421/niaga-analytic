@@ -20,11 +20,10 @@ export default function AnalyticsPage() {
   return (
     <div className="min-h-screen bg-[var(--plane)] text-[var(--text-primary)]">
       <AppNav />
-      <main className="overflow-x-hidden px-4 pb-20 pt-6 sm:px-6 md:ml-60 md:px-8 md:pt-10">
+      <main className="overflow-x-hidden px-4 pb-28 md:pb-16 pt-6 sm:px-6 md:ml-[76px] md:px-8 md:pt-10">
         <div className="mx-auto max-w-5xl">
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--text-muted)]">Analytics</p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Store & competitor analytics</h1>
-          <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)]">Analisa storefront marketplace dan lihat konteks pasar Indonesia tanpa mencampurnya dengan kalkulator profit.</p>
+          <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Analisis toko</h1>
+          <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)]">Tempel link toko Shopee, TikTok Shop, Tokopedia, atau Blibli. Estimasi omzet, SKU teratas, dan kesehatan katalog.</p>
           <MarketOverview />
           <div className="mt-8 flex overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface-1)] p-1 sm:w-fit">
             <button onClick={() => setTab("single")} className={`min-h-11 flex-1 whitespace-nowrap rounded-lg px-4 text-sm sm:flex-none ${tab === "single" ? "bg-[var(--surface-3)] text-white" : "text-[var(--text-secondary)]"}`}>Single store</button>
