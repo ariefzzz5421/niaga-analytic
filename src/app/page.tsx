@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-[var(--plane)] text-[var(--text-primary)]">
       <AppNav />
-      <main className="overflow-x-hidden px-4 pb-16 pt-8 sm:px-6 ml-[60px] md:ml-[76px] md:px-10 md:pb-16 md:pt-12">
+      <main className="overflow-x-hidden px-4 pb-16 pt-[84px] sm:px-6 md:ml-[76px] md:px-10 md:pb-16 md:pt-12">
         <div className="mx-auto max-w-5xl">
           <h1 className="font-display text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
             Pasar marketplace<br />Indonesia, <em className="text-[var(--accent)]">dalam angka.</em>

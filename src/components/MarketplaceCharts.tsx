@@ -75,7 +75,7 @@ export function SectorBars({ sectors, color }: { sectors: Sector[]; color: strin
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline justify-between gap-3">
               <span className={`truncate text-sm ${i === 0 ? "font-bold text-white" : "text-[var(--text-secondary)]"}`}>{sector.name}</span>
-              {sector.display ? <span className="shrink-0 text-sm font-bold tabular-nums text-white">{sector.display}</span> : null}
+              <span className={`shrink-0 text-sm font-bold tabular-nums ${sector.display ? "text-white" : "text-[var(--text-muted)]"}`} title={sector.display ? undefined : "Persentase tidak dipublikasikan"}>{sector.display ?? "—"}</span>
             </div>
             <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[var(--surface-3)]">
               <div className="h-full rounded-full transition-all duration-700" style={{

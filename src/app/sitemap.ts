@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/` },
     { url: `${base}/kalkulator` },
     { url: `${base}/analytics` },
+    { url: `${base}/panduan` },
     ...MARKETPLACES.map((m) => ({ url: `${base}/marketplace/${m.slug}` })),
   ];
 }

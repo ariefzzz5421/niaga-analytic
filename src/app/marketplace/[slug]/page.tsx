@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AppNav } from "@/components/AppNav";
-import { BarChart, HistoryChart, SectorBars } from "@/components/MarketplaceCharts";
+import { BarChart, SectorBars } from "@/components/MarketplaceCharts";
+import { TimeframeSection } from "@/components/TimeframeSection";
 import { MarketplaceLogo } from "@/components/MarketplaceLogo";
 import { MarketplaceSwitcher } from "@/components/MarketplaceSwitcher";
-import { MARKETPLACES, getMarketplace } from "@/data/marketplaces";
+import { MARKETPLACES, USER_STATS, getMarketplace } from "@/data/marketplaces";
 
 export function generateStaticParams() {
   return MARKETPLACES.map((m) => ({ slug: m.slug }));
@@ -24,7 +25,7 @@ export default async function MarketplacePage({ params }: { params: Promise<{ sl
   return (
     <div className="min-h-screen bg-[var(--plane)] text-[var(--text-primary)]">
       <AppNav />
-      <main className="overflow-x-hidden px-4 pb-16 pt-8 sm:px-6 ml-[60px] md:ml-[76px] md:px-10 md:pb-16 md:pt-12">
+      <main className="overflow-x-hidden px-4 pb-16 pt-[84px] sm:px-6 md:ml-[76px] md:px-10 md:pb-16 md:pt-12">
         <div className="mx-auto max-w-5xl">
           <div className="flex flex-wrap items-start gap-4">
             <MarketplaceLogo m={m} size={64} imgSize={40} />
@@ -52,6 +53,20 @@ export default async function MarketplacePage({ params }: { params: Promise<{ sl
             ))}
           </div>
 
+          <section className="mt-6">
+            <h2 className="font-display text-lg font-bold">Pengguna &amp; unduhan</h2>
+            <p className="mt-0.5 text-xs text-[var(--text-muted)]">Angka Indonesia diutamakan; regional/global dinyatakan. Unduhan kumulatif Google Play, bukan pengguna aktif.</p>
+            <div className="mt-3 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--border)] sm:grid-cols-3">
+              {(USER_STATS[m.slug] ?? []).map((stat) => (
+                <div key={stat.label} className="bg-[var(--surface-1)] px-4 py-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">{stat.label}</p>
+                  <p className="mt-1.5 font-display text-2xl font-bold tabular-nums text-white">{stat.value}</p>
+                  <p className="mt-1 text-[11px] text-[var(--text-muted)]">{stat.source}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
             <section className="card p-5">
               <h2 className="font-display text-lg font-bold">{m.chartTitle}</h2>
@@ -65,11 +80,7 @@ export default async function MarketplacePage({ params }: { params: Promise<{ sl
             </section>
           </div>
 
-          <section className="card mt-6 p-5">
-            <h2 className="font-display text-lg font-bold">{m.historyTitle}</h2>
-            <p className="mb-2 mt-0.5 text-xs text-[var(--text-muted)]">{m.founded}–2026 · {m.historyBasis}</p>
-            <HistoryChart founded={m.founded} points={m.history} color={m.color} />
-          </section>
+          <TimeframeSection m={m} />
 
           <p className="mt-6 text-xs text-[var(--text-muted)]">
             Sumber: {m.sources.map((s, i) => (

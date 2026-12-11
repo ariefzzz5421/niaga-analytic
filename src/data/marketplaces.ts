@@ -42,8 +42,8 @@ export const MARKETPLACES: Marketplace[] = [
       { label: "Sep 2026", value: 147.8, display: "147,8 jt" },
       { label: "Okt 2026", value: 165.1, display: "165,1 jt" },
     ],
-    historyTitle: "GMV Shopee Indonesia sejak berdiri", historyBasis: "Turunan pangsa × total platform · Momentum Works; tahun lain tidak dipublikasikan",
-    history: [{ year: 2024, value: 26.0, display: "±US$26,0 M" }, { year: 2025, value: 31.2, display: "±US$31,2 M" }],
+    historyTitle: "GMV Shopee Indonesia sejak berdiri", historyBasis: "Momentum Works · 2022 terpublikasi; 2023–2025 turunan pangsa × total platform; tahun lain tidak dipublikasikan",
+    history: [{ year: 2022, value: 18.6, display: "US$18,6 M" }, { year: 2023, value: 21.5, display: "±US$21,5 M" }, { year: 2024, value: 26.0, display: "±US$26,0 M" }, { year: 2025, value: 31.2, display: "±US$31,2 M" }],
     sectorTitle: "Sektor terlaris", sectorBasis: "Popularitas kategori, bukan pangsa GMV · Jubelio/Katadata 2025",
     sectors: [
       { name: "Fashion & Aksesori", value: 49, display: "49%" },
@@ -67,9 +67,9 @@ export const MARKETPLACES: Marketplace[] = [
       { label: "2024 (turunan)", value: 13.0, display: "±US$13,0 M" },
       { label: "2025", value: 9.0, display: "±US$9 M" },
     ],
-    historyTitle: "GMV Tokopedia saja sejak berdiri", historyBasis: "Momentum Works · 2024 turunan dari pangsa 23%",
-    history: [{ year: 2024, value: 13.0, display: "±US$13,0 M" }, { year: 2025, value: 9.0, display: "±US$9 M" }],
-    sectorTitle: "Sektor terlaris", sectorBasis: "Peringkat kategori Tokopedia 1–25 Jan 2025 · urutan, bukan pangsa",
+    historyTitle: "GMV Tokopedia saja sejak berdiri", historyBasis: "Momentum Works · 2022 terpublikasi; 2023 turunan pangsa 30% × US$53,8 M; 2024 turunan pangsa 23%",
+    history: [{ year: 2022, value: 18.1, display: "US$18,1 M" }, { year: 2023, value: 16.1, display: "±US$16,1 M" }, { year: 2024, value: 13.0, display: "±US$13,0 M" }, { year: 2025, value: 9.0, display: "±US$9 M" }],
+    sectorTitle: "Sektor terlaris", sectorBasis: "Peringkat kategori Tokopedia 1–25 Jan 2025 · urutan saja, persentase penjualan tidak dipublikasikan (—)",
     sectors: [
       { name: "Makanan & Minuman" }, { name: "Peralatan & Rumah" }, { name: "Kesehatan" },
       { name: "Otomotif" }, { name: "Kebutuhan Rumah Tangga" },
@@ -86,14 +86,16 @@ export const MARKETPLACES: Marketplace[] = [
       { label: "Pertumbuhan GMV ID 2025 (turunan)", value: "±+111%", source: "US$6,2 M → US$13,1 M" },
       { label: "Jangkauan iklan TikTok ID", value: "180 jt", source: "DataReportal, akhir 2025, usia 18+" },
     ],
-    chartTitle: "GMV TikTok Shop Indonesia", chartBasis: "Momentum Works · US$ miliar",
+    chartTitle: "GMV TikTok Shop Indonesia sejak 2021", chartBasis: "Momentum Works · 2021 turunan (≥70% GMV global US$951 jt, 36Kr); 2023 tidak dipublikasikan untuk Indonesia (sempat ditutup Okt–Des 2023)",
     chart: [
+      { label: "2021", value: 0.7, display: "±US$0,7 M" },
+      { label: "2022", value: 2.5, display: "US$2,5 M" },
       { label: "2024", value: 6.2, display: "US$6,2 M" },
       { label: "2025", value: 13.1, display: "US$13,1 M" },
     ],
-    historyTitle: "GMV TikTok Shop Indonesia sejak berdiri", historyBasis: "Momentum Works · US$ miliar",
-    history: [{ year: 2024, value: 6.2, display: "US$6,2 M" }, { year: 2025, value: 13.1, display: "US$13,1 M" }],
-    sectorTitle: "Sektor terlaris", sectorBasis: "Kategori teratas Indonesia 2025 · Statista/Involve Asia, urutan bukan pangsa",
+    historyTitle: "GMV TikTok Shop Indonesia sejak muncul di Indonesia (2021)", historyBasis: "Momentum Works · US$ miliar; 2021 turunan ≥70% × US$951 jt global (36Kr); 2023 jeda — angka Indonesia tidak dipublikasikan, layanan ditutup Okt–Des 2023",
+    history: [{ year: 2021, value: 0.7, display: "±US$0,7 M" }, { year: 2022, value: 2.5, display: "US$2,5 M" }, { year: 2024, value: 6.2, display: "US$6,2 M" }, { year: 2025, value: 13.1, display: "US$13,1 M" }],
+    sectorTitle: "Sektor terlaris", sectorBasis: "Kategori teratas Indonesia 2025 · Statista/Involve Asia, urutan saja, persentase penjualan tidak dipublikasikan (—)",
     sectors: [
       { name: "Kecantikan & Perawatan" }, { name: "Fashion" }, { name: "Makanan & FMCG" },
       { name: "Rumah & Dapur" }, { name: "Elektronik" },
@@ -115,8 +117,8 @@ export const MARKETPLACES: Marketplace[] = [
       { label: "2024", value: 7, display: "±7%" },
       { label: "2025", value: 6, display: "±6%" },
     ],
-    historyTitle: "GMV Lazada Indonesia sejak berdiri", historyBasis: "Turunan pangsa × total platform · Momentum Works",
-    history: [{ year: 2024, value: 4.0, display: "±US$4,0 M" }, { year: 2025, value: 3.5, display: "±US$3,5 M" }],
+    historyTitle: "GMV Lazada Indonesia sejak berdiri", historyBasis: "Momentum Works · 2022 terpublikasi; 2023 jeda (pangsa Indonesia tidak dipublikasikan); 2024–2025 turunan pangsa × total platform",
+    history: [{ year: 2022, value: 5.1, display: "US$5,1 M" }, { year: 2024, value: 4.0, display: "±US$4,0 M" }, { year: 2025, value: 3.5, display: "±US$3,5 M" }],
     sectorTitle: "Sektor terlaris", sectorBasis: "Pertumbuhan penjualan 12.12 Des 2025 vs hari normal · Lazada Indonesia",
     sectors: [
       { name: "Kecantikan & Kebutuhan Rumah", value: 710, display: "+710%" },
@@ -143,7 +145,7 @@ export const MARKETPLACES: Marketplace[] = [
     ],
     historyTitle: "Pendapatan bersih sejak berdiri", historyBasis: "Keterbukaan PT Global Digital Niaga Tbk · Rp triliun",
     history: [{ year: 2024, value: 16.72, display: "Rp16,72 T" }, { year: 2025, value: 22.36, display: "Rp22,36 T" }, { year: 2026, value: 22.24, display: "Rp22,24 T (9M)" }],
-    sectorTitle: "Sektor terlaris", sectorBasis: "Kontribusi pendapatan 2025–2026 · rilis Blibli, urutan bukan pangsa",
+    sectorTitle: "Sektor terlaris", sectorBasis: "Kontribusi pendapatan 2025–2026 · rilis Blibli, urutan saja, persentase penjualan tidak dipublikasikan (—)",
     sectors: [
       { name: "Elektronik & Smartphone" }, { name: "Sport & Fashion" }, { name: "Travel (tiket.com)" },
       { name: "Rumah & Living (Dekoruma)" }, { name: "Grocery Premium (Ranch Market)" },
@@ -194,7 +196,7 @@ export const MARKETPLACES: Marketplace[] = [
     ],
     historyTitle: "GMV Zalora Indonesia sejak berdiri", historyBasis: "Estimasi ECDB · US$ juta; pendapatan resmi ID FY2025 €35,1 jt",
     history: [{ year: 2024, value: 128, display: "±US$128 jt" }, { year: 2025, value: 124, display: "±US$124 jt" }],
-    sectorTitle: "Kategori utama", sectorBasis: "Pangsa kategori Indonesia tidak dipublikasikan · urutan bukan pangsa",
+    sectorTitle: "Kategori utama", sectorBasis: "Urutan kategori utama · persentase penjualan Indonesia tidak dipublikasikan (—)",
     sectors: [
       { name: "Sport" }, { name: "Fashion & Apparel" }, { name: "Aksesori" },
       { name: "Sepatu" }, { name: "Beauty" },
@@ -248,7 +250,7 @@ export const MARKETPLACES: Marketplace[] = [
     ],
     historyTitle: "Pelanggan bisnis sejak berdiri", historyBasis: "Klien perusahaan 2018 · pelanggan B2B+B2G 2019, basis berbeda",
     history: [{ year: 2018, value: 20, display: ">20 rb" }, { year: 2019, value: 40, display: "40 rb" }],
-    sectorTitle: "Sektor terlaris", sectorBasis: "Bisnis inti terverifikasi · MIX 2019, urutan bukan pangsa",
+    sectorTitle: "Sektor terlaris", sectorBasis: "Bisnis inti terverifikasi · MIX 2019, urutan saja, persentase penjualan tidak dipublikasikan (—)",
     sectors: [
       { name: "Komputer, IT & Elektronik (3C)" }, { name: "PC, Laptop & Gadget" },
       { name: "Peralatan Kantor & Printer" }, { name: "MRO & Furnitur Kantor" },
@@ -287,3 +289,107 @@ export const MARKETPLACES: Marketplace[] = [
 export function getMarketplace(slug: string): Marketplace | null {
   return MARKETPLACES.find((m) => m.slug === slug) ?? null;
 }
+
+/**
+ * User/download stats per platform. Indonesia figure preferred; regional/
+ * global labelled as such. "—" = not published, never estimated here.
+ * Installs: AppBrain (Google Play data), Nov 2026. Web visits: Semrush
+ * estimate, web only (excludes app), Oct 2026 unless noted.
+ */
+export const USER_STATS: Record<string, Figure[]> = {
+  shopee: [
+    { label: "Unduhan Google Play (app Indonesia)", value: "±440 jt", source: "AppBrain, Nov 2026" },
+    { label: "Kunjungan web shopee.co.id / bulan", value: "165,1 jt", source: "Semrush, Okt 2026 · web saja" },
+    { label: "Pengguna aktif bulanan Indonesia", value: "—", source: "Tidak dipublikasikan resmi" },
+  ],
+  tokopedia: [
+    { label: "Unduhan Google Play", value: "±160 jt", source: "AppBrain, Nov 2026" },
+    { label: "Kunjungan web tokopedia.com / bulan", value: "56,0 jt", source: "Semrush, Okt 2026 · web saja" },
+    { label: "Pengguna aktif bulanan", value: "—", source: "Tidak dipublikasikan resmi" },
+  ],
+  "tiktok-shop": [
+    { label: "Unduhan Google Play (global)", value: "±4,8 M", source: "AppBrain, Nov 2026 · aplikasi TikTok global" },
+    { label: "Jangkauan iklan TikTok Indonesia 18+", value: "180 jt", source: "DataReportal, akhir 2025" },
+    { label: "Pembeli aktif bulanan Indonesia", value: "—", source: "Tidak dipublikasikan ByteDance" },
+  ],
+  lazada: [
+    { label: "Unduhan Google Play (app regional)", value: "±610 jt", source: "AppBrain, Nov 2026 · satu app Asia Tenggara" },
+    { label: "Kunjungan web lazada.co.id / bulan", value: "26,3 jt", source: "Semrush, Okt 2026 · web saja" },
+    { label: "Pengguna aktif bulanan Indonesia", value: "—", source: "Tidak dipublikasikan resmi" },
+  ],
+  blibli: [
+    { label: "Unduhan Google Play", value: "±51 jt", source: "AppBrain, Nov 2026" },
+    { label: "Kunjungan web blibli.com / bulan", value: "15,0 jt", source: "Semrush, Okt 2026 · web saja" },
+    { label: "Pengguna aktif bulanan", value: "—", source: "Tidak dilaporkan di keterbukaan BELI" },
+  ],
+  bukalapak: [
+    { label: "Unduhan Google Play", value: "±62 jt", source: "AppBrain, Nov 2026" },
+    { label: "Pengguna terdaftar (pra-pivot)", value: "±130 jt", source: "Mei 2023, sebelum marketplace fisik ditutup" },
+    { label: "Mitra UMKM terdaftar (pra-pivot)", value: "16,8 jt", source: "2023" },
+  ],
+  zalora: [
+    { label: "Unduhan Google Play (app regional)", value: "±38 jt", source: "AppBrain, Nov 2026 · satu app Asia Tenggara" },
+    { label: "Kunjungan / bulan (regional)", value: ">59 jt", source: "Klaim perusahaan Zalora, tanpa tanggal" },
+    { label: "Pelanggan aktif Indonesia", value: "—", source: "Tidak dipublikasikan per negara" },
+  ],
+  sociolla: [
+    { label: "Unduhan Google Play", value: "±3,1 jt", source: "AppBrain, Nov 2026" },
+    { label: "Toko di Indonesia", value: "200+", source: "Nov 2026 · rilis Sociolla" },
+    { label: "Pengguna terdaftar", value: "—", source: "Tidak dipublikasikan" },
+  ],
+  bhinneka: [
+    { label: "Member terdaftar", value: ">760 rb", source: "2023" },
+    { label: "Kunjungan web / bulan", value: "±5 jt", source: "2017 · data terakhir terpublikasi" },
+    { label: "Pengguna aktif bulanan", value: "—", source: "Tidak dipublikasikan" },
+  ],
+  ralali: [
+    { label: "Pengguna bisnis", value: ">1,5 jt", source: "Mar 2022 · deck Ralali, data keras terakhir" },
+    { label: "Unduhan Google Play", value: "—", source: "Tidak ada angka terverifikasi" },
+    { label: "Pengguna aktif bulanan", value: "—", source: "Tidak dipublikasikan" },
+  ],
+};
+
+/**
+ * Monthly web-visit series (Semrush estimate, web only, excludes app).
+ * Only months actually published in the research pass; platforms without a
+ * monthly series are absent and the UI says so instead of fabricating.
+ */
+export const MONTHLY_VISITS: Record<string, { basis: string; points: ChartPoint[] }> = {
+  shopee: {
+    basis: "Kunjungan web shopee.co.id per bulan · estimasi Semrush, web saja (tanpa app)",
+    points: [
+      { label: "Agu 2026", value: 174.63, display: "174,6 jt" },
+      { label: "Sep 2026", value: 147.79, display: "147,8 jt" },
+      { label: "Okt 2026", value: 165.14, display: "165,1 jt" },
+    ],
+  },
+  tokopedia: {
+    basis: "Kunjungan web tokopedia.com per bulan · estimasi Semrush, web saja (tanpa app); jeda antarperiode tidak diisi",
+    points: [
+      { label: "Mar 2025", value: 71.3, display: "71,3 jt" },
+      { label: "Apr 2025", value: 64.9, display: "64,9 jt" },
+      { label: "Sep 2026", value: 42.53, display: "42,5 jt" },
+      { label: "Okt 2026", value: 55.99, display: "56,0 jt" },
+    ],
+  },
+  lazada: {
+    basis: "Kunjungan web lazada.co.id per bulan · estimasi Semrush, web saja (tanpa app); jeda antarperiode tidak diisi",
+    points: [
+      { label: "Apr 2025", value: 42, display: "42,0 jt" },
+      { label: "Sep 2026", value: 14.15, display: "14,2 jt" },
+      { label: "Okt 2026", value: 26.25, display: "26,3 jt" },
+    ],
+  },
+  blibli: {
+    basis: "Kunjungan web blibli.com per bulan · estimasi Semrush, web saja (tanpa app); baru satu bulan terpublikasi",
+    points: [{ label: "Okt 2026", value: 14.97, display: "15,0 jt" }],
+  },
+  bukalapak: {
+    basis: "Kunjungan web bukalapak.com per bulan · estimasi Semrush, web saja (tanpa app/Mitra/gaming)",
+    points: [
+      { label: "Agu 2026", value: 0.131, display: "131 rb" },
+      { label: "Sep 2026", value: 0.154, display: "154 rb" },
+      { label: "Okt 2026", value: 0.375, display: "375 rb" },
+    ],
+  },
+};

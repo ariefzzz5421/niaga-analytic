@@ -20,7 +20,7 @@ export default function AnalyticsPage() {
   return (
     <div className="min-h-screen bg-[var(--plane)] text-[var(--text-primary)]">
       <AppNav />
-      <main className="overflow-x-hidden px-4 pb-16 pt-6 sm:px-6 ml-[60px] md:ml-[76px] md:px-8 md:pt-10">
+      <main className="overflow-x-hidden px-4 pb-16 pt-[84px] sm:px-6 md:ml-[76px] md:px-8 md:pt-10">
         <div className="mx-auto max-w-5xl">
           <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Analisis toko</h1>
           <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)]">Tempel link toko Shopee, TikTok Shop, Tokopedia, atau Blibli. Estimasi omzet, SKU teratas, dan kesehatan katalog.</p>
